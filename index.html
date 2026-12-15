@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bodex Travel: Bodrum reimagined</title>
+<meta name="description" content="Concept redesign of the Bodex Travel homepage — tours, rentals and transfers in Bodrum, one call away.">
+<meta name="theme-color" content="#081820">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; window.scrollTo(0, 0);</script>
+<style>
+  :root{
+    --bg:#081820; --ink:#f2f6f5; --ink-2:rgba(242,246,245,.74); --ink-3:rgba(242,246,245,.56);
+    --line:rgba(242,246,245,.14); --glass:rgba(8,24,30,.52);
+    --teal:#1abc9c; --teal-2:#148f77; --gold:#e0ac4e;
+    --grad:linear-gradient(100deg,#2fd9b8 0%,#1abc9c 45%,#148f77 100%);
+    --err:#ffb199; --ease:cubic-bezier(.7,0,.2,1); --pad:clamp(16px,4vw,48px);
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html.lenis, html.lenis body{height:auto;}
+  .lenis.lenis-smooth{scroll-behavior:auto !important;}
+  body{margin:0; background:var(--bg); color:var(--ink); font:400 16px/1.55 "Work Sans",system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip; cursor:none;}
+  body.no-custom-cursor{cursor:auto;}
+  img,video{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none; cursor:pointer;}
+  h1,h2,h3,p{margin:0;}
+  .serif{font-family:"Fraunces",Georgia,serif; font-style:italic; font-weight:500;}
+  .grad-text{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  :focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+  .wrap{width:min(1180px,100%); margin-inline:auto; padding-inline:var(--pad);}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(26,188,156,.6);} 80%,100%{box-shadow:0 0 0 10px rgba(26,188,156,0);}}
+  @keyframes drip{from{top:-40%;} to{top:100%;}}
+  @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;} }
+
+  /* ---------- курсор ---------- */
+  .cur{position:fixed; top:0; left:0; z-index:250; pointer-events:none; border-radius:50%; display:none;}
+  .has-cursor .cur{display:block;}
+  .has-cursor, .has-cursor a, .has-cursor button, .has-cursor select{cursor:none;}
+  .cur-dot{width:6px; height:6px; background:#fff; mix-blend-mode:difference;}
+  .cur-ring{width:42px; height:42px; border:1px solid rgba(255,255,255,.75); mix-blend-mode:difference; display:grid; place-items:center;
+    transition:width .45s var(--ease), height .45s var(--ease), background-color .35s, border-color .35s;}
+  .cur-ring span{font:600 10.5px "Work Sans"; letter-spacing:.1em; text-transform:uppercase; color:var(--bg); opacity:0; transition:opacity .2s;}
+  .cur-ring.is-link{width:68px; height:68px; background:rgba(255,255,255,.12);}
+  .cur-ring.is-view{width:100px; height:100px; background:#fff; border-color:#fff; mix-blend-mode:normal;}
+  .cur-ring.is-view span{opacity:1;}
+
+  /* ---------- шапка ---------- */
+  .topbar{position:fixed; top:0; left:0; right:0; z-index:60; display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:calc(env(safe-area-inset-top,0px) + 18px) var(--pad) 18px; transition:background-color .4s, padding .4s, border-color .4s; border-bottom:1px solid transparent;}
+  .topbar.is-scrolled{background:rgba(8,24,30,.68); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); padding-block:calc(env(safe-area-inset-top,0px) + 12px) 12px; border-color:var(--line);}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand img{height:30px; width:auto;}
+  .brand small{font:500 10px "Work Sans"; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); border:1px solid var(--line); border-radius:999px; padding:4px 9px; margin-left:4px;}
+  .wa-pill{display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 18px; border-radius:999px; border:1px solid rgba(255,255,255,.22);
+    background:rgba(8,24,30,.32); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); font:500 14px "Work Sans"; transition:background-color .3s,border-color .3s;}
+  .wa-pill:hover{background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.4);}
+  .wa-pill i{width:8px; height:8px; border-radius:50%; background:var(--teal); animation:ping 2.2s infinite;}
+  .wa-pill .short{display:none;}
+
+  /* ================= HERO ================= */
+  .hero{position:relative; height:100vh; height:100svh; min-height:680px; display:grid; place-items:center; overflow:hidden;}
+  .hero-media{position:absolute; inset:-6%; background:#06141a;}
+  .hero-media img{width:100%; height:100%; object-fit:cover; object-position:50% 48%; transform:scale(1.06);}
+  .hero-scrim{position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse 62% 50% at 50% 55%, rgba(6,20,26,.6), rgba(6,20,26,.1) 72%),
+      linear-gradient(180deg, rgba(6,20,26,.58) 0%, rgba(6,20,26,0) 28%, rgba(6,20,26,.14) 60%, rgba(8,24,30,.97) 100%);}
+  .wave{position:absolute; left:0; right:0; bottom:-1px; z-index:2; line-height:0;}
+  .wave svg{width:100%; height:64px; display:block;}
+  .compass{position:absolute; right:-70px; top:-70px; width:280px; height:280px; opacity:.4; pointer-events:none; z-index:1;}
+  .compass svg{width:100%; height:100%; animation:spin 40s linear infinite;}
+
+  .hero-content{position:relative; z-index:3; width:100%; max-width:1080px; padding:96px var(--pad) 64px; text-align:center;}
+  .chip{display:inline-flex; align-items:center; gap:10px; padding:9px 16px; border-radius:999px; background:rgba(8,24,30,.4);
+    border:1px solid rgba(255,255,255,.16); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    font:500 12px "Work Sans"; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-2);}
+  .chip i{width:7px; height:7px; border-radius:50%; background:var(--teal); animation:ping 2.4s infinite;}
+  .hero h1{margin-top:22px; font:500 clamp(36px,5.6vw,66px)/1.04 "Fraunces",Georgia,serif; letter-spacing:-.02em; text-shadow:0 10px 40px rgba(0,0,0,.3);}
+  .hero h1 .line{display:block; overflow:hidden; padding:0 .08em .1em;}
+  .hero h1 .word{display:inline-block; will-change:transform;}
+  .hero-lead{margin:22px auto 0; max-width:54ch; font-size:17px; line-height:1.6; color:var(--ink-2);}
+
+  .booking{position:relative; margin:32px auto 0; width:min(900px,100%); display:grid; grid-template-columns:1.1fr 1fr 1fr auto; gap:0; padding:8px;
+    background:var(--glass); -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%);
+    border:1px solid rgba(255,255,255,.15); border-radius:24px; text-align:left; box-shadow:0 34px 90px -34px rgba(0,0,0,.8);}
+  .seg{position:relative; display:flex; flex-direction:column; justify-content:center; gap:3px; min-height:64px; padding:12px 20px; border-radius:17px; transition:background-color .25s,box-shadow .25s;}
+  .seg + .seg::before{content:""; position:absolute; left:0; top:16px; bottom:16px; width:1px; background:rgba(255,255,255,.14);}
+  .seg:hover{background:rgba(255,255,255,.05);}
+  .seg:focus-within{background:rgba(255,255,255,.08); box-shadow:inset 0 0 0 1.5px rgba(26,188,156,.8);}
+  .seg:focus-within::before, .seg:focus-within + .seg::before{opacity:0;}
+  .seg label{font:500 10.5px "Work Sans"; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3);}
+  .seg input, .seg select{appearance:none; -webkit-appearance:none; width:100%; padding:0; border:0; outline:0; background:transparent; color:var(--ink); font:500 15.5px/1.3 "Work Sans";}
+  .seg input::placeholder{color:rgba(242,246,245,.4);}
+  .seg select option{color:#111; background:#fff;}
+  .seg .chev{position:absolute; right:18px; bottom:17px; width:15px; height:15px; color:var(--ink-3); pointer-events:none;}
+  .seg .err{font-size:11.5px; color:var(--err);}
+  .seg.invalid{box-shadow:inset 0 0 0 1.5px rgba(255,177,153,.55);}
+  .cta{position:relative; display:inline-flex; align-items:center; justify-content:center; gap:11px; min-height:56px; padding:0 26px; border:0; border-radius:17px;
+    background:var(--grad); color:#06201a; font:700 15px "Work Sans"; white-space:nowrap; box-shadow:0 16px 34px -14px rgba(26,188,156,.6); will-change:transform;}
+  .cta svg{width:18px; height:18px; transition:transform .45s var(--ease);}
+  .cta:hover svg{transform:translateX(4px);}
+  .mag-inner{display:inline-flex; align-items:center; gap:11px; pointer-events:none;}
+  .booking-success{grid-column:1/-1; display:flex; align-items:center; gap:16px; min-height:64px; padding:10px 16px;}
+  .booking-success[hidden]{display:none;}
+  .booking-success .ok{flex:none; width:42px; height:42px; border-radius:50%; background:var(--grad); display:grid; place-items:center;}
+  .booking-success .ok svg{width:19px; height:19px; color:#06201a;}
+  .booking-success b{display:block; font:600 15px "Work Sans";}
+  .booking-success span{font-size:13.5px; color:var(--ink-2);}
+  .booking.is-sent .seg, .booking.is-sent .cta{display:none;}
+
+  .trust{list-style:none; margin:20px 0 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:10px;}
+  .trust li{display:inline-flex; align-items:center; gap:9px; padding:9px 16px; border-radius:999px; border:1px solid rgba(255,255,255,.14);
+    background:rgba(8,24,30,.36); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); font-size:13.5px; color:var(--ink-2);}
+  .trust svg{width:16px; height:16px; color:var(--teal); flex:none;}
+
+  .scroll-hint{position:absolute; left:0; right:0; bottom:20px; margin-inline:auto; width:max-content; z-index:3; display:flex; flex-direction:column; align-items:center; gap:10px;
+    font:500 10.5px "Work Sans"; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-3);}
+  .scroll-hint .bar{position:relative; width:1px; height:40px; overflow:hidden; background:rgba(255,255,255,.18);}
+  .scroll-hint .bar::after{content:""; position:absolute; left:0; top:-40%; width:1px; height:40%; background:var(--teal); animation:drip 1.8s var(--ease) infinite;}
+
+  @media (max-width:900px){
+    .booking{grid-template-columns:1fr 1fr;}
+    .seg-select{grid-column:1/-1;}
+    .seg + .seg::before{left:18px; right:18px; top:0; bottom:auto; width:auto; height:1px;}
+    .seg:nth-child(3)::before{left:0; top:16px; bottom:16px; right:auto; width:1px; height:auto;}
+    .cta{grid-column:1/-1; margin-top:6px;}
+  }
+  @media (max-width:600px){
+    .hero{min-height:720px;} .hero-content{padding-top:104px;}
+    .booking{grid-template-columns:1fr;}
+    .seg:nth-child(3)::before{left:18px; right:18px; top:0; bottom:auto; width:auto; height:1px;}
+    .wa-pill .full{display:none;} .wa-pill .short{display:inline;}
+    .brand small{display:none;} .scroll-hint{display:none;}
+    .compass{width:180px; height:180px; right:-50px; top:-50px;}
+  }
+
+  /* ================= DIRECTIONS ================= */
+  .dirs{position:relative; padding:clamp(72px,11vh,130px) 0 clamp(64px,9vh,110px);}
+  .velo{overflow:hidden; white-space:nowrap; margin-bottom:clamp(48px,8vh,96px); padding-block:.1em;}
+  .velo-track{display:inline-flex; align-items:center; gap:.4em; font:700 clamp(54px,10vw,160px)/1 "Fraunces"; letter-spacing:-.02em; will-change:transform;}
+  .velo-track .fill{color:rgba(242,246,245,.1);}
+  .velo-track .stroke{color:transparent; -webkit-text-stroke:1.2px rgba(242,246,245,.3);}
+  .velo-track span::after{content:"◆"; color:var(--teal); font-size:9px; margin-left:.4em; -webkit-text-stroke:0;}
+
+  .dirs-head{display:grid; grid-template-columns:1fr minmax(0,340px); gap:20px 56px; align-items:end; margin-bottom:44px;}
+  .eyebrow{display:inline-flex; align-items:center; gap:12px; font:500 12px "Work Sans"; letter-spacing:.18em; text-transform:uppercase; color:var(--teal);}
+  .eyebrow::before{content:""; width:30px; height:1px; background:currentColor;}
+  .dirs-head h2{margin-top:18px; font:500 clamp(30px,4.6vw,58px)/1.06 "Fraunces"; letter-spacing:-.015em;}
+  .wm{display:inline-block; overflow:hidden; vertical-align:top; padding:0 .04em .1em;}
+  .w{display:inline-block; will-change:transform;}
+  .dirs-head p{color:var(--ink-2); font-size:16px; line-height:1.6; padding-bottom:.4em;}
+
+  .dir-list{position:relative; z-index:2; list-style:none; margin:0; padding:0; border-top:1px solid var(--line);}
+  .dir-row{position:relative; display:grid; grid-template-columns:64px 1fr minmax(0,320px) 58px; align-items:center; gap:24px;
+    padding:clamp(24px,3.6vh,38px) 6px; border-bottom:1px solid var(--line); transition:opacity .45s var(--ease);}
+  .dir-row::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px; background:var(--grad); transform:scaleX(0); transform-origin:left; transition:transform .7s var(--ease);}
+  .dir-num{font:500 13px "Work Sans"; color:var(--ink-3); font-variant-numeric:tabular-nums;}
+  .dir-title{font:500 clamp(32px,5.8vw,80px)/1 "Fraunces"; letter-spacing:-.02em; transition:transform .7s var(--ease);}
+  .dir-desc{color:var(--ink-2); font-size:15px; line-height:1.5;}
+  .dir-arrow{width:58px; height:58px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; transition:background-color .45s,border-color .45s,transform .7s var(--ease);}
+  .dir-arrow svg{width:21px; height:21px;}
+  .dir-thumb{display:none;}
+  .dir-list.is-hovering .dir-row{opacity:.3;}
+  .dir-list.is-hovering .dir-row.is-active{opacity:1;}
+  .dir-row.is-active::after, .dir-row:focus-visible::after{transform:scaleX(1);}
+  .dir-row.is-active .dir-title, .dir-row:focus-visible .dir-title{transform:translateX(24px);}
+  .dir-row.is-active .dir-arrow, .dir-row:focus-visible .dir-arrow{background:var(--grad); border-color:transparent; transform:rotate(-45deg);}
+
+  .reveal{position:fixed; top:0; left:0; z-index:1; width:clamp(260px,24vw,380px); aspect-ratio:4/3; border-radius:20px; overflow:hidden; pointer-events:none; visibility:hidden;
+    box-shadow:0 34px 90px -24px rgba(0,0,0,.75);}
+  .reveal img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0;}
+
+  .dirs-cta{margin-top:clamp(48px,8vh,90px); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px;}
+  .big-cta{display:inline-flex; align-items:center; gap:14px; min-height:62px; padding:0 32px; border-radius:999px; background:var(--grad); color:#06201a;
+    font:700 16px "Work Sans"; box-shadow:0 22px 50px -20px rgba(26,188,156,.6); will-change:transform;}
+  .big-cta svg{width:20px; height:20px;}
+  .contacts{color:var(--ink-2); font-size:14px;}
+  .contacts a{color:var(--ink); border-bottom:1px solid var(--line); transition:border-color .3s;}
+  .contacts a:hover{border-color:var(--teal);}
+  .foot{padding:28px var(--pad) calc(env(safe-area-inset-bottom,0px) + 28px); border-top:1px solid var(--line); text-align:center; font-size:12.5px; color:var(--ink-3);}
+
+  @media (max-width:920px){ .dirs-head{grid-template-columns:1fr;} .dir-row{grid-template-columns:44px 1fr 50px;} .dir-desc{grid-column:2/-1;} .dir-arrow{width:50px; height:50px;} }
+  @media (max-width:600px){
+    .dir-row{grid-template-columns:36px 1fr 46px; gap:12px;}
+    .dir-thumb{display:block; grid-column:1/-1; width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:16px; margin-top:4px;}
+    .dir-desc{grid-column:1/-1;}
+    .big-cta{width:100%; justify-content:center;}
+  }
+  @media (hover:none){ .dir-thumb{display:block; grid-column:1/-1; width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:16px;} }
+
+  .demo-badge{display:inline-flex; align-items:center; gap:6px; position:absolute; top:16px; left:16px; z-index:65;
+    background:rgba(8,24,30,.55); color:var(--ink); border:1px solid rgba(255,255,255,.3); border-radius:999px;
+    padding:6px 12px 6px 10px; font-size:11.5px; letter-spacing:.04em; backdrop-filter:blur(6px);}
+  .demo-badge .dot{width:6px; height:6px; border-radius:50%; background:var(--teal);}
+</style>
+</head>
+<body>
+
+<span class="demo-badge"><span class="dot"></span>Concept · redesigned homepage</span>
+<div class="cur cur-ring" id="curRing"><span>Open</span></div>
+<div class="cur cur-dot" id="curDot"></div>
+
+<header class="topbar">
+  <a class="brand" href="#hero" aria-label="Bodex Travel, back to top">
+    <img src="assets/logo-orig.png" alt="Bodex Travel"><small>concept</small>
+  </a>
+  <a class="wa-pill" href="https://wa.me/905336381264" target="_blank" rel="noopener">
+    <i aria-hidden="true"></i><span class="full">+90 533 638 12 64</span><span class="short">WhatsApp</span>
+  </a>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="hero-media"><img src="assets/hero-bg.jpg" alt="Turquoise bay near Bodrum with sailing boats"></div>
+  <div class="hero-scrim"></div>
+  <div class="compass" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#f2f6f5" stroke-opacity=".4" stroke-width="1"/>
+      <circle cx="50" cy="50" r="34" fill="none" stroke="#1abc9c" stroke-opacity=".6" stroke-width="1"/>
+      <path d="M50 10 L56 46 L50 50 L44 46 Z" fill="#1abc9c"/><path d="M50 90 L44 54 L50 50 L56 54 Z" fill="#f2f6f5" fill-opacity=".5"/>
+      <circle cx="50" cy="50" r="3" fill="#f2f6f5"/></svg>
+  </div>
+  <div class="hero-content">
+    <span class="chip"><i aria-hidden="true"></i>TOK Turizm Ltd. · Bodrum, since 1996</span>
+    <h1><span class="line"><span class="word">All of Bodrum,</span></span><span class="line"><span class="word"><span class="serif grad-text">one call away</span></span></span></h1>
+    <p class="hero-lead">Tours, car and scooter rentals, boats and airport transfers from one Bodrum team. Tell us what you need and we'll send a plan with prices, no digging through pages.</p>
+
+    <form class="booking" id="booking" novalidate>
+      <div id="formBody">
+        <div class="seg seg-select">
+          <label for="fType">What do you need</label>
+          <select id="fType">
+            <option>Tours</option><option>Rentals</option><option>Transfers</option>
+          </select>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="seg"><label for="fName">Name</label><input id="fName" type="text" autocomplete="given-name" placeholder="Your name" aria-describedby="eName"><span class="err" id="eName" role="alert"></span></div>
+        <div class="seg"><label for="fPhone">WhatsApp</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 555 000 0000" aria-describedby="ePhone"><span class="err" id="ePhone" role="alert"></span></div>
+        <button class="cta magnetic" type="submit"><span class="mag-inner">Get a plan
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span></button>
+      </div>
+      <div class="booking-success" id="bookingOk" hidden aria-live="polite">
+        <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div><b id="okTitle">Request received</b><span id="okText">We'll reply on WhatsApp shortly.</span></div>
+      </div>
+    </form>
+
+    <ul class="trust">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></svg>Since 1996</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Cars · scooters · boats · villas</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp · Viber · Telegram</li>
+    </ul>
+  </div>
+  <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0,32 C240,64 480,0 720,16 C960,32 1200,64 1440,32 L1440,64 L0,64 Z" fill="#081820"/></svg></div>
+  <div class="scroll-hint" aria-hidden="true">Scroll<span class="bar"></span></div>
+</section>
+
+<section class="dirs" id="dirs">
+  <div class="velo" aria-hidden="true">
+    <div class="velo-track">
+      <span class="fill">Bodrum</span><span class="stroke">Yachting</span><span class="fill">Bodrum</span><span class="stroke">Yachting</span>
+      <span class="fill">Bodrum</span><span class="stroke">Yachting</span><span class="fill">Bodrum</span><span class="stroke">Yachting</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="dirs-head">
+      <div>
+        <span class="eyebrow">What we do</span>
+        <h2><span class="wm"><span class="w">Three</span></span> <span class="wm"><span class="w">ways</span></span> <span class="wm"><span class="w serif grad-text">to Bodrum</span></span></h2>
+      </div>
+      <p>Pick what you need and we'll send a plan with real prices, in WhatsApp, the same day.</p>
+    </div>
+
+    <div class="marquee-wrap"></div>
+    <ul class="dir-list" id="dirList">
+      <li><a class="dir-row" href="#hero" data-type="Tours">
+        <span class="dir-num">01</span><span class="dir-title">Tours</span>
+        <span class="dir-desc">Regular and private tours across Bodrum's ancient sites and coastline.</span>
+        <span class="dir-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <img class="dir-thumb" src="assets/dir-tours.webp" alt="Ancient amphitheatre near Bodrum" loading="lazy">
+      </a></li>
+      <li><a class="dir-row" href="#hero" data-type="Rentals">
+        <span class="dir-num">02</span><span class="dir-title">Rentals</span>
+        <span class="dir-desc">Cars, scooters and bikes for the roads, gulets and villas for the water and the view.</span>
+        <span class="dir-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <img class="dir-thumb" src="assets/dir-rentals.webp" alt="Sailing gulet off the Bodrum coast" loading="lazy">
+      </a></li>
+      <li><a class="dir-row" href="#hero" data-type="Transfers">
+        <span class="dir-num">03</span><span class="dir-title">Transfers</span>
+        <span class="dir-desc">Airport pick-up and drop-off, scheduled around your flight.</span>
+        <span class="dir-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <img class="dir-thumb" src="assets/dir-transfers.webp" alt="Bodrum marina at dusk" loading="lazy">
+      </a></li>
+    </ul>
+
+    <div class="dirs-cta">
+      <a class="big-cta magnetic" href="#hero" data-type="">
+        <span class="mag-inner">Get a plan now<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+      </a>
+      <p class="contacts">WhatsApp <a href="https://wa.me/905336381264" target="_blank" rel="noopener">+90 533 638 12 64</a> · Office <a href="tel:+902523132843">+90 252 313 2843</a> · <a href="https://www.instagram.com/bodextravel/" target="_blank" rel="noopener">@bodextravel</a></p>
+    </div>
+  </div>
+
+  <div class="reveal" aria-hidden="true">
+    <img src="assets/dir-tours.webp" alt=""><img src="assets/dir-rentals.webp" alt=""><img src="assets/dir-transfers.webp" alt="">
+  </div>
+</section>
+</main>
+
+<footer class="foot">Bodex Travel · TOK Turizm Ltd., Bodrum · concept redesign of the homepage, built on the company's real content</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var G = window.gsap;
+  var rows = [].slice.call(document.querySelectorAll('.dir-row'));
+  var lenis = null;
+
+  if (reduced || !fine) document.body.classList.add('no-custom-cursor'); else document.documentElement.classList.add('has-cursor');
+
+  var form = document.getElementById('booking');
+  var fType = document.getElementById('fType'), fName = document.getElementById('fName'), fPhone = document.getElementById('fPhone');
+  var eName = document.getElementById('eName'), ePhone = document.getElementById('ePhone');
+  function setErr(input, el, msg){ input.closest('.seg').classList.toggle('invalid', !!msg); input.setAttribute('aria-invalid', msg?'true':'false'); el.textContent = msg||''; }
+  function phoneDigits(){ return fPhone.value.replace(/\D/g,'').length; }
+  fName.addEventListener('input', function(){ if (fName.value.trim()) setErr(fName, eName, ''); });
+  fPhone.addEventListener('input', function(){ if (phoneDigits() >= 7) setErr(fPhone, ePhone, ''); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var bad = null;
+    if (phoneDigits() < 7){ setErr(fPhone, ePhone, 'Include your country code'); bad = fPhone; }
+    if (!fName.value.trim()){ setErr(fName, eName, 'Tell us your name'); bad = fName; }
+    if (bad){ bad.focus(); if (G && !reduced) G.fromTo(form, {x:-8}, {x:0, duration:.5, ease:'elastic.out(1,0.3)'}); return; }
+    var id = 'BDX-' + (1000 + Math.floor(Math.random()*9000));
+    document.getElementById('okTitle').textContent = 'Thanks, ' + fName.value.trim() + '! Request ' + id + ' received';
+    document.getElementById('okText').textContent = 'We will send a plan for "' + fType.value + '" on WhatsApp.';
+    form.classList.add('is-sent');
+    var ok = document.getElementById('bookingOk'); ok.hidden = false;
+    if (G && !reduced) G.from(ok, {y:12, autoAlpha:0, duration:.6, ease:'power3.out'});
+  });
+
+  function goToForm(type){
+    if (type) fType.value = type;
+    var done = function(){ fName.focus({preventScroll:true});
+      if (G && !reduced) G.fromTo('.booking', {boxShadow:'0 0 0 0 rgba(26,188,156,.7)'}, {boxShadow:'0 0 0 14px rgba(26,188,156,0)', duration:1.1, ease:'power2.out', clearProps:'boxShadow'});
+    };
+    if (lenis) lenis.scrollTo(0, {duration:1.5, onComplete:done});
+    else { window.scrollTo({top:0, behavior: reduced?'auto':'smooth'}); setTimeout(done, reduced?0:700); }
+  }
+  rows.forEach(function(row){ row.addEventListener('click', function(e){ e.preventDefault(); goToForm(row.dataset.type); }); });
+  document.querySelector('.big-cta').addEventListener('click', function(e){ e.preventDefault(); goToForm(''); });
+  document.querySelector('.brand').addEventListener('click', function(e){ e.preventDefault(); goToForm(''); });
+
+  var topbar = document.querySelector('.topbar');
+  function onScroll(){ topbar.classList.toggle('is-scrolled', window.scrollY > window.innerHeight*.6); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  if (!G || reduced) return;
+  G.registerPlugin(ScrollTrigger);
+
+  if (fine && window.Lenis){
+    lenis = new Lenis({lerp:.1, smoothWheel:true});
+    lenis.on('scroll', ScrollTrigger.update);
+    G.ticker.add(function(t){ lenis.raf(t*1000); });
+    G.ticker.lagSmoothing(0);
+  }
+
+  G.set('.hero h1 .word', {yPercent:118});
+  G.set(['.chip','.hero-lead','.booking','.trust','.scroll-hint','.topbar'], {autoAlpha:0, y:26});
+  G.set('.hero-media img', {scale:1.18});
+  var tl = G.timeline({defaults:{ease:'expo.out'}, delay:.15});
+  tl.to('.hero-media img', {scale:1.06, duration:2.2}, 0)
+    .to('.hero h1 .word', {yPercent:0, duration:1.2, stagger:.14}, '<.1')
+    .to('.topbar', {autoAlpha:1, y:0, duration:.8}, '<.2')
+    .to('.chip', {autoAlpha:1, y:0, duration:.8}, '<')
+    .to('.hero-lead', {autoAlpha:1, y:0, duration:.9}, '<.15')
+    .to('.booking', {autoAlpha:1, y:0, duration:1}, '<.1')
+    .to('.trust', {autoAlpha:1, y:0, duration:.9}, '<.12')
+    .to('.scroll-hint', {autoAlpha:1, y:0, duration:.8}, '<.1');
+
+  G.to('.hero-media img', {y:-50, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:.6}});
+  G.to('.compass', {rotation:40, y:-40, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:.6}});
+
+  if (fine){
+    var hero = document.querySelector('.hero');
+    var q = function(sel, prop){ return G.quickTo(sel, prop, {duration:1.3, ease:'power3'}); };
+    var ix = q('.hero-media img','x');
+    var tx = q('.hero h1','x'), ty = q('.hero h1','y');
+    hero.addEventListener('pointermove', function(e){
+      var nx = e.clientX/innerWidth - .5, ny = e.clientY/innerHeight - .5;
+      ix(-nx*18); tx(nx*-8); ty(ny*-5);
+    });
+  }
+
+  var mm = G.matchMedia();
+  mm.add('(min-width: 901px) and (hover: hover) and (pointer: fine)', function(){
+    G.to('.compass', {scale:.7, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:.6}});
+  });
+
+  var track = document.querySelector('.velo-track');
+  var loop = G.to(track, {xPercent:-50, duration:28, ease:'none', repeat:-1});
+  var skewTo = G.quickTo(track, 'skewX', {duration:.6, ease:'power3'}), skewReset;
+  ScrollTrigger.create({
+    trigger:'.dirs', start:'top bottom', end:'bottom top',
+    onUpdate:function(self){
+      var v = self.getVelocity(); var boost = Math.min(Math.abs(v)/250, 5);
+      G.to(loop, {timeScale:1+boost, duration:.25, overwrite:true});
+      G.to(loop, {timeScale:1, duration:1.4, delay:.25, overwrite:false});
+      skewTo(G.utils.clamp(-12, 12, v/-120));
+      clearTimeout(skewReset); skewReset = setTimeout(function(){ skewTo(0); }, 140);
+    }, onLeave:function(){ skewTo(0); }, onLeaveBack:function(){ skewTo(0); }
+  });
+
+  G.from('.dirs-head .w', {yPercent:120, duration:1.1, stagger:.08, ease:'expo.out', scrollTrigger:{trigger:'.dirs-head', start:'top 82%'}});
+  G.from('.dirs-head p, .eyebrow', {y:24, autoAlpha:0, duration:.9, ease:'power3.out', scrollTrigger:{trigger:'.dirs-head', start:'top 82%'}});
+  G.from('.dir-list li', {y:70, autoAlpha:0, duration:1, stagger:.12, ease:'expo.out', scrollTrigger:{trigger:'.dir-list', start:'top 88%'}});
+  G.from('.dirs-cta', {y:30, autoAlpha:0, duration:.9, ease:'power3.out', scrollTrigger:{trigger:'.dirs-cta', start:'top 92%'}});
+
+  if (!fine) return;
+
+  var ring = document.getElementById('curRing'), dot = document.getElementById('curDot');
+  G.set([ring,dot], {xPercent:-50, yPercent:-50, x:innerWidth/2, y:innerHeight/2});
+  var dX = G.quickTo(dot,'x',{duration:.08}), dY = G.quickTo(dot,'y',{duration:.08});
+  var rX = G.quickTo(ring,'x',{duration:.5,ease:'power3'}), rY = G.quickTo(ring,'y',{duration:.5,ease:'power3'});
+  window.addEventListener('pointermove', function(e){ dX(e.clientX); dY(e.clientY); rX(e.clientX); rY(e.clientY); });
+  function hoverClass(sel, cls){
+    document.querySelectorAll(sel).forEach(function(el){
+      el.addEventListener('pointerenter', function(){ ring.classList.add(cls); });
+      el.addEventListener('pointerleave', function(){ ring.classList.remove(cls); });
+    });
+  }
+  hoverClass('a:not(.dir-row), button, select', 'is-link');
+  hoverClass('.dir-row', 'is-view');
+
+  document.querySelectorAll('.magnetic').forEach(function(el){
+    var inner = el.querySelector('.mag-inner');
+    var xTo = G.quickTo(el,'x',{duration:.7,ease:'elastic.out(1,0.4)'}), yTo = G.quickTo(el,'y',{duration:.7,ease:'elastic.out(1,0.4)'});
+    var ixTo = G.quickTo(inner,'x',{duration:.7,ease:'elastic.out(1,0.4)'}), iyTo = G.quickTo(inner,'y',{duration:.7,ease:'elastic.out(1,0.4)'});
+    el.addEventListener('pointermove', function(e){
+      var r = el.getBoundingClientRect(); var dx = e.clientX-(r.left+r.width/2), dy = e.clientY-(r.top+r.height/2);
+      xTo(dx*.28); yTo(dy*.35); ixTo(dx*.12); iyTo(dy*.14);
+    });
+    el.addEventListener('pointerleave', function(){ xTo(0); yTo(0); ixTo(0); iyTo(0); });
+  });
+
+  var list = document.getElementById('dirList');
+  var reveal = document.querySelector('.reveal');
+  var imgs = reveal.querySelectorAll('img');
+  G.set(reveal, {xPercent:-50, yPercent:-50, scale:.4, autoAlpha:0});
+  var pX = G.quickTo(reveal,'x',{duration:.7,ease:'power3'}), pY = G.quickTo(reveal,'y',{duration:.7,ease:'power3'});
+  var pR = G.quickTo(reveal,'rotation',{duration:.9,ease:'power3'});
+  var lastX = 0;
+  list.addEventListener('pointermove', function(e){ pX(e.clientX); pY(e.clientY); pR(G.utils.clamp(-10,10,(e.clientX-lastX)*.7)); lastX = e.clientX; });
+  rows.forEach(function(row,i){
+    row.addEventListener('pointerenter', function(){
+      rows.forEach(function(r){ r.classList.toggle('is-active', r===row); });
+      list.classList.add('is-hovering');
+      imgs.forEach(function(im,j){ G.to(im, {autoAlpha:j===i?1:0, scale:j===i?1:1.18, duration:.6, ease:'power3.out'}); });
+      G.to(reveal, {scale:1, autoAlpha:1, duration:.6, ease:'power3.out'});
+    });
+  });
+  list.addEventListener('pointerleave', function(){
+    rows.forEach(function(r){ r.classList.remove('is-active'); });
+    list.classList.remove('is-hovering');
+    G.to(reveal, {scale:.4, autoAlpha:0, duration:.45, ease:'power3.in'});
+  });
+})();
+</script>
+</body>
+</html>
