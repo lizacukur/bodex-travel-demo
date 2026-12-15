@@ -24,8 +24,7 @@
   html{overflow-x:clip;}
   html.lenis, html.lenis body{height:auto;}
   .lenis.lenis-smooth{scroll-behavior:auto !important;}
-  body{margin:0; background:var(--bg); color:var(--ink); font:400 16px/1.55 "Work Sans",system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip; cursor:none;}
-  body.no-custom-cursor{cursor:auto;}
+  body{margin:0; background:var(--bg); color:var(--ink); font:400 16px/1.55 "Work Sans",system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip;}
   img,video{display:block; max-width:100%;}
   a{color:inherit; text-decoration:none; cursor:pointer;}
   h1,h2,h3,p{margin:0;}
@@ -37,18 +36,6 @@
   @keyframes ping{0%{box-shadow:0 0 0 0 rgba(26,188,156,.6);} 80%,100%{box-shadow:0 0 0 10px rgba(26,188,156,0);}}
   @keyframes drip{from{top:-40%;} to{top:100%;}}
   @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;} }
-
-  /* ---------- курсор ---------- */
-  .cur{position:fixed; top:0; left:0; z-index:250; pointer-events:none; border-radius:50%; display:none;}
-  .has-cursor .cur{display:block;}
-  .has-cursor, .has-cursor a, .has-cursor button, .has-cursor select{cursor:none;}
-  .cur-dot{width:6px; height:6px; background:#fff; mix-blend-mode:difference;}
-  .cur-ring{width:42px; height:42px; border:1px solid rgba(255,255,255,.75); mix-blend-mode:difference; display:grid; place-items:center;
-    transition:width .45s var(--ease), height .45s var(--ease), background-color .35s, border-color .35s;}
-  .cur-ring span{font:600 10.5px "Work Sans"; letter-spacing:.1em; text-transform:uppercase; color:var(--bg); opacity:0; transition:opacity .2s;}
-  .cur-ring.is-link{width:68px; height:68px; background:rgba(255,255,255,.12);}
-  .cur-ring.is-view{width:100px; height:100px; background:#fff; border-color:#fff; mix-blend-mode:normal;}
-  .cur-ring.is-view span{opacity:1;}
 
   /* ---------- шапка ---------- */
   .topbar{position:fixed; top:0; left:0; right:0; z-index:60; display:flex; align-items:center; justify-content:space-between; gap:16px;
@@ -203,8 +190,6 @@
 <body>
 
 <span class="demo-badge"><span class="dot"></span>Concept · redesigned homepage</span>
-<div class="cur cur-ring" id="curRing"><span>Open</span></div>
-<div class="cur cur-dot" id="curDot"></div>
 
 <header class="topbar">
   <a class="brand" href="#hero" aria-label="Bodex Travel, back to top">
@@ -327,8 +312,6 @@
   var rows = [].slice.call(document.querySelectorAll('.dir-row'));
   var lenis = null;
 
-  if (reduced || !fine) document.body.classList.add('no-custom-cursor'); else document.documentElement.classList.add('has-cursor');
-
   var form = document.getElementById('booking');
   var fType = document.getElementById('fType'), fName = document.getElementById('fName'), fPhone = document.getElementById('fPhone');
   var eName = document.getElementById('eName'), ePhone = document.getElementById('ePhone');
@@ -428,20 +411,6 @@
   G.from('.dirs-cta', {y:30, autoAlpha:0, duration:.9, ease:'power3.out', scrollTrigger:{trigger:'.dirs-cta', start:'top 92%'}});
 
   if (!fine) return;
-
-  var ring = document.getElementById('curRing'), dot = document.getElementById('curDot');
-  G.set([ring,dot], {xPercent:-50, yPercent:-50, x:innerWidth/2, y:innerHeight/2});
-  var dX = G.quickTo(dot,'x',{duration:.08}), dY = G.quickTo(dot,'y',{duration:.08});
-  var rX = G.quickTo(ring,'x',{duration:.5,ease:'power3'}), rY = G.quickTo(ring,'y',{duration:.5,ease:'power3'});
-  window.addEventListener('pointermove', function(e){ dX(e.clientX); dY(e.clientY); rX(e.clientX); rY(e.clientY); });
-  function hoverClass(sel, cls){
-    document.querySelectorAll(sel).forEach(function(el){
-      el.addEventListener('pointerenter', function(){ ring.classList.add(cls); });
-      el.addEventListener('pointerleave', function(){ ring.classList.remove(cls); });
-    });
-  }
-  hoverClass('a:not(.dir-row), button, select', 'is-link');
-  hoverClass('.dir-row', 'is-view');
 
   document.querySelectorAll('.magnetic').forEach(function(el){
     var inner = el.querySelector('.mag-inner');
